@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light & Dark Mode Toggle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        .theme-img {
+            max-width: 300px;
+            margin: 2rem auto;
+            display: none;
+        }
+        .theme-img.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-100 text-gray-900">
+
+    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+        
+        <div class="max-w-2xl w-full text-center">
+            
+            <h1 id="title" class="text-4xl md:text-5xl font-bold mb-4">
+                Hi Sir pogi!
+            </h1>
+            
+            <p id="paragraph" class="text-lg md:text-xl mb-8 text-gray-600">
+                
+
+            <img id="light-img" class="theme-img active" src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Light Mode">
+            <img id="dark-img" class="theme-img" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Dark Mode">
+
+            <div class="flex items-center justify-center space-x-4">
+                <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Light</span>
+                <label for="theme-toggle" class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="theme-toggle" class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-300 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
+                </label>
+                <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Dark</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const paragraph = document.getElementById('paragraph');
+        const lightImg = document.getElementById('light-img');
+        const darkImg = document.getElementById('dark-img');
+
+        let isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+        function applyTheme() {
+            themeToggle.checked = isDarkMode;
+
+            if (isDarkMode) {
+                body.classList.add('dark');
+                body.classList.remove('bg-gray-100', 'text-gray-900');
+                body.classList.add('bg-gray-900', 'text-gray-100');
+
+                paragraph.classList.remove('text-gray-600');
+                paragraph.classList.add('text-gray-400');
+
+                lightImg.classList.remove('active');
+                darkImg.classList.add('active');
+            } else {
+                body.classList.remove('dark');
+                body.classList.remove('bg-gray-900', 'text-gray-100');
+                body.classList.add('bg-gray-100', 'text-gray-900');
+                
+                paragraph.classList.remove('text-gray-400');
+                paragraph.classList.add('text-gray-600');
+
+                darkImg.classList.remove('active');
+                lightImg.classList.add('active');
+            }
+        }
+
+        function handleThemeToggle() {
+            isDarkMode = themeToggle.checked;
+            localStorage.setItem('darkMode', isDarkMode);
+            applyTheme();
+        }
+
+        themeToggle.addEventListener('change', handleThemeToggle);
+        
+        document.addEventListener('DOMContentLoaded', applyTheme);
+
+    </script>
+
+</body>
+</html>
